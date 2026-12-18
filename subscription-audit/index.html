@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"サブスクの年間コストはどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"月額プランは月額×12、年額プランは年額そのまま、週額プランは週額×52で年額に換算して合計します。"}},
-{"@type":"Question","name":"登録や料金は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"登録は不要で、5件までの登録と合計計算は無料です。無制限登録やCSV出力などは買い切りのPro版で解放予定です。"}},
+{"@type":"Question","name":"登録や料金は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"登録は不要で、5件までの登録と合計計算は無料です。無制限登録やCSV出力などは買い切り500円のPro版で解放されます。"}},
 {"@type":"Question","name":"入力したデータはどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"データはこの端末のブラウザ内（localStorage）にだけ保存され、外部に送信されません。JSONファイルへのエクスポートと読み込みもできます。"}},
 {"@type":"Question","name":"サブスクを見直す目安はありますか？","acceptedAnswer":{"@type":"Answer","text":"まず年額に換算して大きい順に並べ、直近1か月使っていないものを解約候補にすると見直しやすくなります。"}}
 ]}
@@ -106,14 +106,15 @@ h2{margin-top:2rem}
 </section>
 
 <section class="card pro" aria-label="Pro版">
-<h2 style="margin-top:0">Pro版（買い切り500円・準備中）</h2>
+<h2 style="margin-top:0">Pro版（買い切り500円）</h2>
 <ul>
 <li>登録件数が無制限（無料版は5件まで）</li>
 <li>CSV出力で家計簿・表計算ソフトへ取り込み</li>
 <li>更新日を登録して「次の更新」順に表示</li>
 <li>解約シミュレーション（外すと年いくら浮くか）</li>
 </ul>
-<p class="locked">決済（Stripe）の準備が整い次第、ここに購入ボタンを設置します。購入後はライセンスキーを入力するとこの端末でPro機能が解放されます。</p>
+<p><a href="https://buy.stripe.com/4gM9AMgpqbgb9l60NiaR202" target="_blank" rel="noopener" style="display:inline-block;padding:.8rem 1.4rem;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none">Pro版を購入する（500円・買い切り）</a></p>
+<p class="locked">購入後、ライセンスキーをお送りします。届いたキーを下の欄に入力すると、この端末でPro機能が解放されます。キーが届かない場合は、購入時のメールアドレスからnoteのメッセージ等でご連絡ください。</p>
 <p>
 <input id="licenseInput" type="text" placeholder="ライセンスキー" size="32" aria-label="ライセンスキー">
 <button id="licenseBtn" type="button">キーを確認</button>
@@ -135,7 +136,7 @@ h2{margin-top:2rem}
 <h3>サブスクの年間コストはどう計算しますか？</h3>
 <p>月額プランは月額×12、年額プランは年額そのまま、週額プランは週額×52で年額に換算して合計します。</p>
 <h3>登録や料金は必要ですか？</h3>
-<p>登録は不要で、5件までの登録と合計計算は無料です。無制限登録やCSV出力などは買い切りのPro版で解放予定です。</p>
+<p>登録は不要で、5件までの登録と合計計算は無料です。無制限登録やCSV出力などは買い切り500円のPro版で解放されます。</p>
 <h3>入力したデータはどこに保存されますか？</h3>
 <p>データはこの端末のブラウザ内（localStorage）にだけ保存され、外部に送信されません。JSONファイルへのエクスポートと読み込みもできます。</p>
 <h3>サブスクを見直す目安はありますか？</h3>
@@ -215,7 +216,7 @@ function render(){
 }
 document.getElementById("addForm").addEventListener("submit",function(ev){
  ev.preventDefault();
- if(!isPro&&items.length>=FREE_LIMIT){alert("無料版は5件までです。Pro版（準備中）で無制限になります。");return;}
+ if(!isPro&&items.length>=FREE_LIMIT){alert("無料版は5件までです。Pro版（買い切り500円）で無制限になります。");return;}
  var name=document.getElementById("fName").value.trim().slice(0,60);
  var price=Number(document.getElementById("fPrice").value);
  if(!name||!isFinite(price)||price<0)return;
@@ -242,7 +243,7 @@ document.getElementById("importFile").addEventListener("change",function(ev){
  reader.readAsText(file);ev.target.value="";
 });
 document.getElementById("csvBtn").addEventListener("click",function(){
- if(!isPro){alert("CSV出力はPro版の機能です（Pro版は準備中です）。");return;}
+ if(!isPro){alert("CSV出力はPro版の機能です。下のPro版欄から購入できます。");return;}
  var rows=[["名前","カテゴリ","周期","料金","年額換算"]];
  items.forEach(function(it){rows.push([it.name,it.category,cycleLabel(it.cycle),it.price,yearlyOf(it)]);});
  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
@@ -253,7 +254,7 @@ document.getElementById("csvBtn").addEventListener("click",function(){
    Set LICENSE_PUBLIC_KEY_JWK to the public key when the Stripe payment
    link is approved and key issuance starts. Until then no key verifies,
    so Pro cannot be unlocked before sales begin. */
-var LICENSE_PUBLIC_KEY_JWK=null;
+var LICENSE_PUBLIC_KEY_JWK={"kty":"EC","x":"oOWPsdzDrOL5je76tfL-PICbpx-NZu8YMzpJ5rw31Jw","y":"ZtiGNdKpZk5Cb5DX8EJ1YxMQ3mEM0gIz6ybD_vMNYAM","crv":"P-256"};
 function b64urlToBytes(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";var bin=atob(t);var out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
 function verifyLicense(key){
  return new Promise(function(resolve){
@@ -274,7 +275,7 @@ function verifyLicense(key){
 document.getElementById("licenseBtn").addEventListener("click",function(){
  var key=document.getElementById("licenseInput").value;
  var msg=document.getElementById("licenseMsg");
- if(!LICENSE_PUBLIC_KEY_JWK){msg.textContent="Pro版は準備中です。販売開始後にキーを入力できます。";return;}
+ 
  verifyLicense(key).then(function(ok){
   if(ok){isPro=true;try{localStorage.setItem(LICENSE_KEY,key.trim());}catch(e){}msg.textContent="Pro版が有効になりました。";render();}
   else{msg.textContent="キーが確認できませんでした。";}
