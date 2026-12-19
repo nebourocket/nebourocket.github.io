@@ -25,7 +25,7 @@
 {"@type":"Question","name":"バイトの給料はどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"（終了時刻−開始時刻−休憩時間）で実働時間を出し、時給を掛けます。22時から翌5時の深夜時間と1日8時間を超えた時間には、それぞれ25%の割増を加える設定もできます。"}},
 {"@type":"Question","name":"深夜割増は何時から何時までですか？","acceptedAnswer":{"@type":"Answer","text":"一般に22時から翌5時までの労働には25%以上の深夜割増が付きます。このツールでは深夜時間帯に重なった分へ25%を加えて計算します。実際の支給は勤務先の規定を確認してください。"}},
 {"@type":"Question","name":"年収の壁までの残りはどう見ますか？","acceptedAnswer":{"@type":"Answer","text":"自分で設定した年収の目安（上限）から、登録したシフトの給料合計を引いた残り額と、時給換算であと何時間働けるかを表示します。税金や扶養の基準は制度改正で変わるため、最新の基準を確認して上限を設定してください。"}},
-{"@type":"Question","name":"登録や料金は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"登録は不要で、31件までのシフト登録と給料計算は無料です。無制限登録・CSV出力・勤務先別と月別の集計は、買い切り500円を予定しているPro版で解放されます。"}},
+{"@type":"Question","name":"登録や料金は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"登録は不要で、31件までのシフト登録と給料計算は無料です。無制限登録・CSV出力・勤務先別と月別の集計は、買い切り500円のPro版で解放されます。"}},
 {"@type":"Question","name":"入力したデータはどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"データはこの端末のブラウザ内（localStorage）にだけ保存され、外部に送信されません。JSONファイルへのエクスポートと読み込みもできます。"}}
 ]}
 </script>
@@ -122,14 +122,15 @@ h2{margin-top:2rem}
 </section>
 
 <section class="card pro" aria-label="Pro版">
-<h2 style="margin-top:0">Pro版（買い切り500円を予定）</h2>
+<h2 style="margin-top:0">Pro版（買い切り500円）</h2>
 <ul>
 <li>シフト登録が無制限（無料版は31件まで）</li>
 <li>CSV出力で表計算ソフトへ取り込み</li>
 <li>勤務先別の集計（掛け持ちの内訳）</li>
 <li>月別の集計（月ごとの給料・時間）</li>
 </ul>
-<p class="warn">Pro版の決済は現在準備中です。購入できるようになったら、この欄に購入ボタンを設置します。それまでは無料版の範囲でご利用ください。</p>
+<p><a href="https://buy.stripe.com/bJe00ca12esn9l6cw0aR203" target="_blank" rel="noopener" style="display:inline-block;background:#635bff;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:bold">Pro版を購入する（買い切り500円・Stripe）</a></p>
+<p class="warn">購入後、ライセンスキーを手動で発行して、決済時に入力されたメールアドレスへお送りします（通常1〜2日以内）。届いたキーを下の欄に入力するとPro版が有効になります。</p>
 <p>
 <input id="licenseInput" type="text" placeholder="ライセンスキー" size="32" aria-label="ライセンスキー">
 <button id="licenseBtn" type="button">キーを確認</button>
@@ -152,7 +153,7 @@ h2{margin-top:2rem}
 <h3>年収の壁までの残りはどう見ますか？</h3>
 <p>自分で設定した年収の目安（上限）から、登録したシフトの給料合計を引いた残り額と、時給換算であと何時間働けるかを表示します。税金や扶養の基準は制度改正で変わるため、最新の基準を確認して上限を設定してください。</p>
 <h3>登録や料金は必要ですか？</h3>
-<p>登録は不要で、31件までのシフト登録と給料計算は無料です。無制限登録・CSV出力・勤務先別と月別の集計は、買い切り500円を予定しているPro版で解放されます。</p>
+<p>登録は不要で、31件までのシフト登録と給料計算は無料です。無制限登録・CSV出力・勤務先別と月別の集計は、買い切り500円のPro版で解放されます。</p>
 <h3>入力したデータはどこに保存されますか？</h3>
 <p>データはこの端末のブラウザ内（localStorage）にだけ保存され、外部に送信されません。JSONファイルへのエクスポートと読み込みもできます。</p>
 </article>
