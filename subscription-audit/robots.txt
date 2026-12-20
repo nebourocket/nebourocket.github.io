@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://nebourocket.github.io/subscription-audit/sitemap.xml
